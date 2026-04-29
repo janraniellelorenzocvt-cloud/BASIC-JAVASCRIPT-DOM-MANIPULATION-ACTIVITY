@@ -1,0 +1,32 @@
+/* GREEK ARCHIVAL THEME */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=EB+Garamond:ital@1&display=swap');
+
+body { background-color: #fcfcfc !important; }
+
+.verse-wrapper {
+    background-color: #f9f6e3 !important;
+    border: 10px double #e7bd42 !important;
+    padding: 60px !important;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.main-title {
+    font-family: 'Cinzel', serif;
+    color: #4a3728 !important;
+    letter-spacing: 8px;
+    border-bottom: 2px solid #e7bd42;
+}
+
+.quote {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 1.8rem;
+    color: #2c2416;
+}
+
+.reference {
+    font-family: 'Cinzel', serif;
+    color: #e7bd42 !important;
+    font-weight: bold;
+}

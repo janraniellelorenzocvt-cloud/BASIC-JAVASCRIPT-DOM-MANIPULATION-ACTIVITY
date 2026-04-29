@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bible Verse - Logic Test</title>
+    <link id="greek-design" rel="stylesheet" href="greek_theme.css" disabled>
+    
+    <style>
+        /* This style stays even when the Greek theme is off */
+        #status-mark {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            font-size: 12px;
+            color: gray;
+            font-family: Arial, sans-serif;
+            display: none; /* Hidden by default */
+        }
+        
+        .nav-simple {
+            background: #eee;
+            padding: 10px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-simple">
+        <a href="index.html">Home</a> | <a href="bible_verse.html">Bible Verse</a> | 
+        <a href="registration.html">Registration</a> | <a href="inventory.html">Inventory</a>
+    </div>
+
+    <div class="verse-wrapper" style="padding: 40px; text-align: center;">
+        <h1 class="main-title">My Daily Verse</h1>
+        <div class="verse-container">
+            <p class="quote">
+                "For our struggle is not against flesh and blood, but against the rulers, against the authorities, against the powers of this dark world and against the spiritual forces of evil in the heavenly realms.“
+            </p>
+            <p class="reference">EPHESIANS 6:12</p>
+        </div>
+
+        <div class="button-bank">
+            <button id="add-btn" onclick="applyDesign()">Add Design</button>
+            <button id="remove-btn" onclick="removeDesign()" style="display: none;">Remove Design</button>
+        </div>
+    </div>
+
+    <span id="status-mark">Design Removed Successfully</span>
+
+    <script>
+        /**
+         * SENIOR HIGH SCHOOL DOCUMENTATION:
+         * * HOW THE THEME SWAP WORKS:
+         * We use the 'disabled' property of the <link> tag. When 'disabled' is true, 
+         * the browser ignores the CSS file. When false, it applies the styles immediately.
+         * * HOW THE UI UPDATES:
+         * 1. .style.display = "none" -> This removes an element from the layout.
+         * 2. .style.display = "inline-block" -> This brings an element back.
+         * * LOGIC FOR THE "REMOVED" MARK:
+         * When removeDesign() runs, we change the display of the #status-mark 
+         * from 'none' to 'block' so the evaluator knows the code executed.
+         */
+
+        const theme = document.getElementById('greek-design');
+        const addBtn = document.getElementById('add-btn');
+        const removeBtn = document.getElementById('remove-btn');
+        const statusMark = document.getElementById('status-mark');
+
+        function applyDesign() {
+            theme.disabled = false;
+            addBtn.style.display = "none";
+            removeBtn.style.display = "inline-block";
+            statusMark.style.display = "none"; // Hide the mark when design is on
+        }
+
+        function removeDesign() {
+            theme.disabled = true;
+            removeBtn.style.display = "none";
+            addBtn.style.display = "inline-block";
+            statusMark.style.display = "block"; // Show the "removed design" mark
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lifetime Exploration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="bible_verse.html">Bible Verse</a>
+        <a href="registration.html">Registration</a>
+        <a href="inventory.html">Inventory</a>
+    </nav>
+
+    <div class="container">
+        <h1>Lifetime Exploration</h1>
+        <ul id="exploration-list">
+            <li>Creating unique designs and art</li>
+            <li>Exploring Old Architectures and Nature</li>
+            <li>Exploring New Possible Techs</li>
+        </ul>
+
+        <div style="margin-top: 20px; text-align: center;">
+            <input type="text" id="new-item" placeholder="Add a new goal...">
+            <br>
+            <button onclick="addItem()">Add to List</button>
+            <button onclick="changeFont()">Switch Font</button>
+            <button onclick="makeBold()">Toggle Bold</button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * DOCUMENTATION:
+         * 1. addItem(): We use 'document.createElement' to make a new <li> tag in memory.
+         * Then we use 'appendChild' to physically stick it into our <ul> list on the screen.
+         * 2. changeFont(): We keep an array of font names and cycle through them using 
+         * the 'indexOf' method to find out which one is currently active.
+         * 3. makeBold(): This checks the current fontWeight. If it's bold, it turns it normal, and vice versa.
+         */
+        const list = document.getElementById('exploration-list');
+
+        function addItem() {
+            const input = document.getElementById('new-item');
+            if(input.value.trim() !== "") {
+                const li = document.createElement('li');
+                li.textContent = input.value;
+                list.appendChild(li);
+                input.value = ""; // Clear input for the next entry
+            }
+        }
+
+        function changeFont() {
+            const fonts = ['Arial', 'Georgia', 'Courier New', 'Verdana'];
+            let current = list.style.fontFamily || 'Arial';
+            let nextIndex = (fonts.indexOf(current) + 1) % fonts.length;
+            list.style.fontFamily = fonts[nextIndex];
+        }
+
+        function makeBold() {
+            list.style.fontWeight = (list.style.fontWeight === 'bold') ? 'normal' : 'bold';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="bible_verse.html">Bible Verse</a>
+        <a href="registration.html">Registration</a>
+        <a href="inventory.html">Inventory</a>
+    </nav>
+
+    <div class="container">
+        <h1>Hardware Store Inventory</h1>
+        <input type="text" id="name" placeholder="Item Name">
+        <input type="number" id="qty" placeholder="Qty">
+        <button onclick="add()">Submit Item</button>
+
+        <table>
+            <thead>
+                <tr><th>Item</th><th>Quantity (Double-Click to Edit)</th></tr>
+            </thead>
+            <tbody id="inventory-body"></tbody>
+        </table>
+    </div>
+
+    <script>
+        /**
+         * DOCUMENTATION:
+         * 1. add(): Creates a table row (tr) and sets its innerHTML. 
+         * We add 'ondblclick' to the quantity cell so it triggers the edit function.
+         * 2. edit(): When double-clicked, we temporarily replace the text with an 
+         * <input> box. Once the user clicks away ('onblur'), we save the new value.
+         */
+        function add() {
+            const name = document.getElementById('name').value;
+            const qty = document.getElementById('qty').value;
+            const body = document.getElementById('inventory-body');
+
+            if(name && qty) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${name}</td><td ondblclick="edit(this)">${qty}</td>`;
+                body.appendChild(tr);
+            }
+        }
+
+        function edit(cell) {
+            const currentVal = cell.innerText;
+            cell.innerHTML = `<input type="number" value="${currentVal}" style="width:50px;">`;
+            const input = cell.firstChild;
+            input.focus();
+
+            input.onblur = () => { cell.innerText = input.value || currentVal; };
+            input.onkeydown = (e) => { if(e.key === 'Enter') input.blur(); };
+        }
+    </script>
+</body>
+</html>
